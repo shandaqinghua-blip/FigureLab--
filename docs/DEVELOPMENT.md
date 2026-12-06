@@ -449,3 +449,18 @@ node tests/browser-smoke.mjs
 | P1 | 多画板（multi-artboard）与跨画板对齐 |
 | P2 | 基于 CRDT 的本地协同编辑 |
 | P2 | LaTeX 数学公式文本对象 |
+
+---
+
+## 13. 项目团队与分工
+
+团队成员按贡献度排名如下，职责划分与代码模块一一对应。
+
+| 排名 | 姓名 | 主要职责 |
+| :---: | --- | --- |
+| 1 | 唐家鑫 | 项目负责人。统筹需求分析、版本节奏与提交材料，负责整体架构设计、矢量编辑引擎（`engine.js`）、应用装配与交互控制（`app.js`、`dialogs.js`），主导系统集成联调与终稿验收。 |
+| 2 | 鹿顺元 | 负责科研计算层（`science.js`）：CSV/TSV 解析、重复观测的均值/SD/SEM 统计、7 种数据图表渲染、自动刻度投影与终稿检查；承担技术文档撰写与数据口径核对。 |
+| 3 | 余屹航 | 负责 50 套科研模板库（`templates-charts.js`、`templates-methods.js`、`templates-layouts.js`、`template-library.js`）与视觉体系（`style.css`、`extra.css`、`agent.css`），含白日/黑夜双主题与模板画廊交互。 |
+| 4 | 郭子杰 | 负责本地服务与对话绘图（`agent-server.mjs`、`agent-providers.mjs`、`agent-chat.js`、`agent-plan.js`）、归档导出（`export-archive.js`、`local-image.js`），以及单元测试与浏览器端到端测试。 |
+
+> 说明：模块间通过 `Editor` 文档模型与显式全局命名空间协作，任一共用接口变更需由对应模块负责人与项目负责人共同确认。
