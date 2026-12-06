@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FigureLab 墨衡 · 科研矢量绘图工作台</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23136c57'/%3E%3Cpath fill='white' d='m8 28 10-18h5L13 28zm9 0 7-13 6 13h-5l-1.5-4.5L21 28z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"><link rel="stylesheet" href="agent.css"><link rel="stylesheet" href="template-library.css">
+</head>
+<body>
+<svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ic-select" viewBox="0 0 24 24"><path d='m5 3 13 9-6.1 1.1-2.7 6.4z'/></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><path d='M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v5c0 4.9-2.1 7-6.5 7-2.3 0-4.4-.9-5.7-2.8L3.6 13a1.6 1.6 0 0 1 2.4-2l2 2.2z'/></symbol>
+<symbol id="ic-rect" viewBox="0 0 24 24"><rect x='4' y='5' width='16' height='14' rx='.8'/></symbol>
+<symbol id="ic-ellipse" viewBox="0 0 24 24"><circle cx='12' cy='12' r='7.8'/></symbol>
+<symbol id="ic-line" viewBox="0 0 24 24"><path d='m5 19 14-14'/><circle cx='5' cy='19' r='1.2'/><circle cx='19' cy='5' r='1.2'/></symbol>
+<symbol id="ic-arrow" viewBox="0 0 24 24"><path d='M5 18 19 5M10.3 5h8.9v8.5'/></symbol>
+<symbol id="ic-path" viewBox="0 0 24 24"><path d='M2.8 17c2.5-1.1 3.7-2.2 4.4-6.1 1.3-7.2 6.1-7.8 4.7.3-.9 5.1-3.3 7.4-3.1 3.5.3-3.6 4.7-5.2 6.1-2.5.9 1.8-.8 4.2 1.2 4.2 1.5 0 2.9-1.1 5.1-4.5'/></symbol>
+<symbol id="ic-text" viewBox="0 0 24 24"><path d='M4.5 7V4.8h15V7M12 5v14m-3.5.3h7'/></symbol>
+<symbol id="ic-file" viewBox="0 0 24 24"><path d='M6 2.8h8l4.5 4.5v13.4H6zM14 3v5h4'/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24"><path d='M3 7V5h6l2 2h9v2M3 10h18l-2 9H4z'/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d='M4 4h12.5L20 7.5V20H4zM8 4v6h8V4M8 20v-6h8v6'/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d='M12 3.5v10m-4-4 4 4 4-4M4 14.5v4A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-4'/></symbol>
+<symbol id="ic-chevdown" viewBox="0 0 24 24"><path d='m7.5 10 4.5 4.5 4.5-4.5'/></symbol>
+<symbol id="ic-chevright" viewBox="0 0 24 24"><path d='m9 6 6 6-6 6'/></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24"><path d='m8.2 4.8-5 4.7 5 4.7M4 9.5h10.3a5.5 5.5 0 1 1 0 11H11'/></symbol>
+<symbol id="ic-redo" viewBox="0 0 24 24"><path d='m15.8 4.8 5 4.7-5 4.7M20 9.5H9.7a5.5 5.5 0 1 0 0 11H13'/></symbol>
+<symbol id="ic-fit" viewBox="0 0 24 24"><path d='M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'/><rect x='8' y='8' width='8' height='8' rx='.8'/></symbol>
+<symbol id="ic-minus" viewBox="0 0 24 24"><path d='M5 12h14'/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d='M5 12h14M12 5v14'/></symbol>
+<symbol id="ic-snap" viewBox="0 0 24 24"><path d='M5 10V4.5h4v6.2A3 3 0 0 0 15 11V4.5h4v6.2a7 7 0 0 1-14 0zM5 8h4m6 0h4'/></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24"><rect x='3.5' y='3.5' width='17' height='17' rx='2'/><path d='M3.5 9.5h17m-17 5h17M9.5 3.5v17m5-17v17'/></symbol>
+<symbol id="ic-layers" viewBox="0 0 24 24"><path d='m3 8 9-5 9 5-9 5zM3 12.2l9 5 9-5M3 16.5l9 5 9-5'/></symbol>
+<symbol id="ic-sliders" viewBox="0 0 24 24"><path d='M4 7h6m4 0h6M4 17h11m4 0h1'/><circle cx='12' cy='7' r='2'/><circle cx='17' cy='17' r='2'/></symbol>
+<symbol id="ic-canvas" viewBox="0 0 24 24"><rect x='4' y='4' width='16' height='16' rx='1.3'/><path d='M4 8h16M8 8v12'/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d='M4 4v15h16M7 14l4-4 3 2 5-7'/></symbol>
+<symbol id="ic-inspect" viewBox="0 0 24 24"><path d='m12 3 7.5 2.8v5c0 4.6-3 7.4-7.5 10-4.5-2.6-7.5-5.4-7.5-10v-5z'/><path d='m8.6 11.5 2.3 2.3 4.5-4.6'/></symbol>
+<symbol id="ic-ruler" viewBox="0 0 24 24"><path d='m3 16 13-13 5 5L8 21zM7 12l2.2 2.2m.8-5.2 2.2 2.2m.8-5.2 2.2 2.2'/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d='m6 6 12 12M18 6 6 18'/></symbol>
+<symbol id="ic-coords" viewBox="0 0 24 24"><circle cx='12' cy='12' r='5.5'/><path d='M12 2v5m0 10v5M2 12h5m10 0h5'/></symbol>
+<symbol id="ic-shapes" viewBox="0 0 24 24"><rect x='3' y='4' width='10' height='10' rx='1'/><circle cx='15.5' cy='15.5' r='5.2'/></symbol>
+<symbol id="ic-drive" viewBox="0 0 24 24"><rect x='2.5' y='5' width='19' height='14' rx='3'/><path d='M6 14h1m3 0h1m3.5-3 1.6 1.6L19 9.7'/></symbol>
+<symbol id="ic-proof" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+<symbol id="ic-sidebar" viewBox="0 0 24 24"><rect x='3' y='4.5' width='18' height='15' rx='2'/><path d='M15 4.5v15'/></symbol>
+<symbol id="ic-link" viewBox="0 0 24 24"><path d='m9.5 14.5 5-5m-6 1-2.5 2.6a3.7 3.7 0 1 0 5.2 5.2l2.4-2.6m-3.2-7.3L13 5.8a3.7 3.7 0 0 1 5.2 5.2l-2.7 2.6'/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d='m4.5 12 5 5 10-11'/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><path d='M2.4 12c2.5-4 6.4-6.2 9.6-6.2s7.1 2.2 9.6 6.2c-2.5 4-6.4 6.2-9.6 6.2S4.9 16 2.4 12z'/><circle cx='12' cy='12' r='2.5'/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><rect x='5.5' y='10' width='13' height='10' rx='1.8'/><path d='M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10'/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d='M4 6h16M4 12h16M4 18h16'/></symbol>
+<symbol id="ic-agent" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zm4 4h8m-8 3h5"/></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8zm3 8h13"/></symbol>
+<symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></symbol>
+<symbol id="ic-templates" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M12 9v11"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2m0 14.6v2.2M4.9 4.9l1.6 1.6m11 11 1.6 1.6M2.5 12h2.2m14.6 0h2.2M4.9 19.1l1.6-1.6m11-11 1.6-1.6"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6z"/></symbol>
+</defs></svg>
+<header class="app-header">
+<div class="brand" aria-label="FigureLab 墨衡">
+<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x=".5" y=".5" width="35" height="35" rx="8" fill="#116e58"/><path fill="#fff" d="M6.5 26.5 16.6 9h5.2L11.7 26.5z"/><path fill="#a2e8bf" d="m15.8 26.5 7.5-13 6.5 13h-5l-1.9-4.4-2.5 4.4z"/></svg>
+<span class="brand-name">FigureLab</span><span class="brand-cn">墨衡</span>
+</div>
+<div class="header-line"></div>
+<nav class="main-menu" aria-label="主菜单"><div class="menu-wrap"><button class="menu-trigger" data-menu="file" aria-haspopup="menu" aria-controls="menu-file" aria-expanded="false">文件<svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-chevdown"/></svg></button><div id="menu-file" class="drop-menu" role="menu" hidden><button role="menuitem" data-action="new"><span>新建画布</span></button><button role="menuitem" data-action="templates"><span>科研模板库…</span></button><button role="menuitem" data-action="add-image"><span>导入图片…</span></button><button role="menuitem" data-action="open"><span>打开工程…</span><kbd>Ctrl O</kbd></button><button role="menuitem" data-action="save"><span>保存工程…</span><kbd>Ctrl S</kbd></button><hr><button role="menuitem" data-action="demo"><span>示例 · 紫外可见吸收光谱</span></button><button role="menuitem" data-action="replicates"><span>示例 · 重复测量与误差线</span></button><button role="menuitem" data-action="export"><span>导出图版…</span></button></div></div><div class="menu-wrap"><button class="menu-trigger" data-menu="edit" aria-haspopup="menu" aria-controls="menu-edit" aria-expanded="false">编辑<svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-chevdown"/></svg></button><div id="menu-edit" class="drop-menu" role="menu" hidden><button role="menuitem" data-action="undo"><span>撤销</span><kbd>Ctrl Z</kbd></button><button role="menuitem" data-action="redo"><span>重做</span><kbd>Ctrl Shift Z</kbd></button><hr><button role="menuitem" data-action="copy"><span>复制</span><kbd>Ctrl C</kbd></button><button role="menuitem" data-action="paste"><span>粘贴</span><kbd>Ctrl V</kbd></button><button role="menuitem" data-action="duplicate"><span>创建副本</span><kbd>Ctrl D</kbd></button><button role="menuitem" data-action="delete"><span>删除</span><kbd>Del</kbd></button></div></div><div class="menu-wrap"><button class="menu-trigger" data-menu="view" aria-haspopup="menu" aria-controls="menu-view" aria-expanded="false">视图<svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-chevdown"/></svg></button><div id="menu-view" class="drop-menu" role="menu" hidden><button role="menuitem" data-action="fit"><span>适应画布</span></button><button role="menuitem" data-action="zoom-in"><span>放大</span></button><button role="menuitem" data-action="zoom-out"><span>缩小</span></button><hr><button role="menuitem" data-action="grid"><span>显示 / 隐藏网格</span></button><button role="menuitem" data-action="snap"><span>开启 / 关闭吸附</span></button><hr><button role="menuitemcheckbox" data-action="proof" aria-checked="false"><span>灰度校样</span><kbd>G</kbd></button><button role="menuitemcheckbox" data-action="theme" aria-checked="false"><span>黑夜模式</span></button><button role="menuitemcheckbox" data-action="dock" aria-checked="true"><span>显示检查器</span><kbd>I</kbd></button><hr><button role="menuitem" data-action="help"><span>键盘快捷键</span></button></div></div></nav>
+<div class="header-actions"><span class="save-indicator"><i class="state-dot"></i><span id="save-state">本地工作区</span></span><button type="button" id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" data-action="theme" title="切换白日 / 黑夜模式" aria-label="切换白日与黑夜模式"><span class="theme-track"><svg class="icon theme-icon sun" aria-hidden="true"><use href="#ic-sun"/></svg><svg class="icon theme-icon moon" aria-hidden="true"><use href="#ic-moon"/></svg><span class="theme-thumb"></span></span></button><span class="header-actions-divider"></span><button class="save-button" data-action="save" title="保存工程 (Ctrl+S)" aria-label="保存工程"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-save"/></svg><span>保存工程</span></button><button class="export-button" data-action="export"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-download"/></svg><span>导出</span></button></div>
+</header>
+<section class="command-bar" aria-label="文档与视图工具">
+<div class="document-heading"><span class="document-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-file"/></svg></span><input type="text" class="project-name" id="project-name" value="光谱吸收实验图版" title="编辑项目名称" aria-label="项目名称" maxlength="120"></div>
+<div class="command-right"><div class="command-group history-group"><button type="button" class="icon-btn " data-action="undo" title="撤销 (Ctrl+Z)" aria-label="撤销 (Ctrl+Z)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-undo"/></svg></button><button type="button" class="icon-btn " data-action="redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做 (Ctrl+Shift+Z)"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-redo"/></svg></button></div><i class="command-separator"></i>
+<div class="command-group zoom-group"><button type="button" class="icon-btn " data-action="zoom-out" title="缩小" aria-label="缩小"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-minus"/></svg></button><button id="zoom-value" class="zoom-value" data-action="fit" title="适应画布">100%</button><button type="button" class="icon-btn " data-action="zoom-in" title="放大" aria-label="放大"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-plus"/></svg></button><button type="button" class="icon-btn fit-button" data-action="fit" title="适应画布" aria-label="适应画布"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-fit"/></svg></button></div>
+<i class="command-separator"></i><div class="command-group view-group"><button id="grid-toggle" class="icon-btn toggle" data-action="grid" aria-pressed="true" title="显示网格" aria-label="显示网格"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-grid"/></svg></button><button id="snap-toggle" class="icon-btn toggle" data-action="snap" aria-pressed="true" title="吸附对齐" aria-label="吸附对齐"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-snap"/></svg></button>
+<button id="proof-toggle" class="icon-btn toggle" data-action="proof" aria-pressed="false" title="灰度校样 (G)" aria-label="灰度校样"><svg class="icon" aria-hidden="true"><use href="#ic-proof"/></svg></button>
+<button id="dock-toggle" class="icon-btn toggle" data-action="dock" aria-expanded="true" aria-controls="inspector" title="显示或收起检查器 (I)" aria-label="显示或收起检查器"><svg class="icon" aria-hidden="true"><use href="#ic-sidebar"/></svg></button></div></div>
+</section>
+<main class="app-main">
+<nav class="tool-rail" aria-label="绘图工具">
+<div class="tool-group"><button type="button" class="tool active" data-tool="select" aria-pressed="true" title="选择 (V)" aria-label="选择"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-select"/></svg></button><button type="button" class="tool" data-tool="hand" aria-pressed="false" title="平移 (H)" aria-label="平移"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-hand"/></svg></button></div><div class="rail-rule"></div>
+<div class="tool-group"><button type="button" class="tool" data-tool="rect" aria-pressed="false" title="矩形 (R)" aria-label="矩形"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-rect"/></svg></button><button type="button" class="tool" data-tool="ellipse" aria-pressed="false" title="椭圆 (E)" aria-label="椭圆"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-ellipse"/></svg></button><button type="button" class="tool" data-tool="line" aria-pressed="false" title="直线 (L)" aria-label="直线"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-line"/></svg></button><button type="button" class="tool" data-tool="arrow" aria-pressed="false" title="箭头 (A)" aria-label="箭头"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-arrow"/></svg></button><button type="button" class="tool" data-tool="path" aria-pressed="false" title="自由画笔 (P)" aria-label="自由画笔"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-path"/></svg></button><button type="button" class="tool" data-tool="text" aria-pressed="false" title="文本 (T)" aria-label="文本"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-text"/></svg></button></div><div class="rail-rule"></div><div class="tool-group"><button class="tool chart-tool" data-action="chart" title="从表格数据生成图表" aria-label="从表格数据生成图表"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-chart"/></svg></button></div>
+</nav>
+<section class="canvas-frame" aria-label="绘图区域">
+<div class="ruler-corner" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4 3v11h11M4 8h3M9 11v3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></div>
+<div class="ruler ruler-x" id="ruler-x" aria-hidden="true"></div>
+<div class="ruler ruler-y" id="ruler-y" aria-hidden="true"></div>
+<div id="workspace" class="workspace"><div id="board-wrap"><svg id="artboard" role="img" aria-label="可编辑的科研矢量图版" viewBox="0 0 1000 680" width="1000" height="680" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+</section>
+<aside id="inspector" class="inspector" aria-label="文档检查器">
+<div class="inspector-tabs" role="tablist" aria-label="检查器面板">
+  <button class="inspector-tab active" id="prop-tab" data-tab="properties" role="tab" aria-selected="true" aria-controls="prop-panel"><svg class="icon" aria-hidden="true"><use href="#ic-sliders"/></svg>属性</button>
+  <button class="inspector-tab" id="layer-tab" data-tab="layers" role="tab" aria-selected="false" aria-controls="layers-panel"><svg class="icon" aria-hidden="true"><use href="#ic-layers"/></svg>图层</button>
+  <button class="inspector-tab" id="agent-tab" data-tab="agent" role="tab" aria-selected="false" aria-controls="agent-panel"><svg class="icon" aria-hidden="true"><use href="#ic-agent"/></svg>Agent</button>
+</div>
+<div class="inspector-scroll">
+<div id="prop-panel" role="tabpanel" aria-labelledby="prop-tab">
+<div id="page-panel">
+<section class="inspect-section overview"><h2>文档概览</h2><div class="doc-card"><span class="doc-card-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-canvas"/></svg></span><div class="doc-card-info"><strong id="page-title">光谱吸收实验图版</strong><small>矢量画板</small></div></div>
+<div class="stat-row"><div><strong id="object-count">0</strong><span>对象</span></div><div><strong id="layer-count">0</strong><span>图层</span></div><div><strong id="chart-count">0</strong><span>数据图表</span></div></div></section>
+<section class="inspect-section size-section"><h2>画布设置</h2><div class="dimension-labels"><label for="page-width">宽度</label><label for="page-height">高度</label></div><div class="dimension-fields"><label class="field-unit"><input id="page-width" type="number" min="1" max="100000" step="any" value="1000" aria-label="画布宽度"><span>u</span></label><label class="field-unit"><input id="page-height" type="number" min="1" max="100000" step="any" value="680" aria-label="画布高度"><span>u</span></label></div><label for="page-mm" class="pub-label">最终出版宽度</label><label class="field-unit field-wide"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-ruler"/></svg><input id="page-mm" type="number" min=".1" max="10000" step="any" value="180" aria-label="最终出版宽度"><span>mm</span></label>
+<div class="width-presets" aria-label="常用成图宽度"><button type="button" data-width-mm="85" title="将成图宽度设为 85 mm">85 mm</button><button type="button" data-width-mm="180" title="将成图宽度设为 180 mm">180 mm</button><span id="page-physical"></span></div></section>
+</div>
+<div id="object-panel" class="object-panel" hidden></div>
+</div>
+<div id="layers-panel" class="inspect-section" role="tabpanel" aria-labelledby="layer-tab" hidden><div class="section-heading"><h2>图层列表</h2><button type="button" class="icon-btn " data-action="add-layer" title="新建图层" aria-label="新建图层"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-plus"/></svg></button></div><label class="layer-search"><svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg><input id="layer-search" type="search" aria-label="查找图层或对象" placeholder="查找图层或对象"></label><div id="layer-list"></div></div>
+<section id="science-panel" class="inspect-section science-section"><h2>科研工具</h2>
+<button class="science-card" data-action="templates"><span class="science-icon chart-icon"><svg class="icon" aria-hidden="true"><use href="#ic-templates"/></svg></span><span class="science-label"><strong>模板库</strong><small>图表、示意图与论文图版</small></span><svg class="icon science-chevron" aria-hidden="true"><use href="#ic-chevright"/></svg></button>
+<button class="science-card" data-action="chart"><span class="science-icon chart-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-chart"/></svg></span><span class="science-label"><strong>数据绘图</strong><small>绘制曲线、原始点与误差线</small></span><svg class="icon science-chevron" aria-hidden="true" focusable="false"><use href="#ic-chevright"/></svg></button>
+<button class="science-card preflight-card" data-action="preflight"><span class="science-icon check-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-inspect"/></svg></span><span class="science-label"><strong>终稿检查</strong><small>核对字号、线宽与图版边界</small></span><svg class="icon science-chevron" aria-hidden="true" focusable="false"><use href="#ic-chevright"/></svg></button>
+</section>
+</div>
+<section id="agent-panel" role="tabpanel" aria-labelledby="agent-tab" hidden>
+  <header class="agent-status">
+    <span id="agent-indicator" class="agent-indicator" data-state="idle"></span>
+    <div class="agent-connection">
+      <strong id="agent-provider">绘图 Agent</strong>
+      <span id="agent-status-text" role="status">等待检查连接</span>
+    </div>
+    <button type="button" id="agent-refresh" class="icon-btn" title="检查连接" aria-label="检查 Agent 连接"><svg class="icon" aria-hidden="true"><use href="#ic-refresh"/></svg></button>
+  </header>
+  <div class="agent-thread">
+    <div id="agent-welcome" class="agent-welcome">
+      <h2>用对话绘制图形</h2>
+      <p>描述实验流程、仪器结构或分图布局，先预览，再应用到图版。</p>
+      <button type="button" class="agent-suggestion" data-agent-prompt="画一个四步实验流程图，依次为样品准备、测量、数据处理、结果检查。使用圆角框和箭头，标签用中文，放在画布上半部。">实验流程图 <span aria-hidden="true">↗</span></button>
+      <button type="button" class="agent-suggestion" data-agent-prompt="画一张双分图版式，横向排列 A 和 B，添加分图标记和对齐的边框，留出图题与图注区域。">双分图布局 <span aria-hidden="true">↗</span></button>
+      <button type="button" class="agent-preview-example" id="agent-example">预览内置示例</button>
+    </div>
+    <div id="agent-messages" role="log" aria-label="绘图对话"></div>
+  </div>
+  <section id="agent-proposal" class="agent-proposal" aria-label="待确认方案" hidden>
+    <div class="agent-proposal-summary">
+      <strong id="agent-proposal-label"></strong><span>待确认</span>
+    </div>
+    <div class="agent-proposal-actions">
+      <button type="button" class="fl-btn" id="agent-discard">舍弃</button>
+      <button type="button" class="fl-btn primary" id="agent-apply">应用到画布</button>
+    </div>
+  </section>
+  <form id="agent-form" class="agent-composer">
+    <label class="agent-context"><input type="checkbox" id="agent-context">附上可见对象的几何摘要</label>
+    <label for="agent-input" class="agent-sr-only">绘图指令</label>
+    <textarea id="agent-input" rows="3" maxlength="4000" placeholder="描述你要画的图形…" required></textarea>
+    <div class="agent-composer-actions">
+      <button type="button" class="agent-reset" id="agent-reset">清空对话</button>
+      <button type="button" class="fl-btn" id="agent-stop" hidden>停止</button>
+      <button type="submit" class="fl-btn primary" id="agent-send" disabled>发送<svg class="icon" aria-hidden="true"><use href="#ic-send"/></svg></button>
+    </div>
+  </form>
+</section>
+</aside>
+</main>
+<footer class="status-bar"><div class="status-left"><button id="proof-badge" data-action="proof" title="退出灰度校样" hidden>灰度校样 ×</button><i class="state-dot"></i><span id="status-text">就绪</span></div><div class="status-right"><span class="status-item"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-canvas"/></svg><span id="status-size">1000 × 680 u</span></span><i></i><span class="status-item cursor-readout"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-coords"/></svg><span id="cursor-pos">X 0 &nbsp; Y 0</span></span></div></footer>
+<input type="file" id="open-input" accept=".figurelab,.json,.figlab,.svg,application/json,image/svg+xml" hidden>
+<input type="file" id="image-input" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button class="icon-btn" data-action="close-dialog" title="关闭" aria-label="关闭"><svg class="icon " aria-hidden="true" focusable="false"><use href="#ic-close"/></svg></button></div><div id="dialog-body"></div><div id="dialog-footer"></div></dialog>
+<dialog id="template-gallery" aria-labelledby="template-title">
+  <header class="template-header">
+    <div><h2 id="template-title">科研模板库</h2><p>常用图表、实验示意与论文图版</p></div>
+    <button type="button" class="icon-btn" id="template-close" title="关闭模板库" aria-label="关闭模板库"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
+  </header>
+  <div class="template-toolbar">
+    <label class="template-search"><svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg><input id="template-search" type="search" placeholder="搜索模板，例如箱线图、光路、显微" aria-label="搜索模板"></label>
+    <select id="template-category" aria-label="模板分类"></select>
+    <span id="template-count" role="status"></span>
+  </div>
+  <div class="template-body">
+    <nav id="template-filters" aria-label="模板分类"></nav>
+    <div class="template-results" aria-label="模板列表"><div id="template-list"></div><p id="template-empty" hidden>没有匹配的模板。可切换分类或简化搜索词。</p></div>
+    <aside class="template-detail" aria-label="模板详情">
+      <div id="template-preview"></div>
+      <div class="template-description">
+        <p id="template-preview-category"></p>
+        <h3 id="template-preview-title"></h3>
+        <p id="template-preview-description"></p>
+        <p id="template-preview-kind"></p>
+      </div>
+    </aside>
+  </div>
+  <footer class="template-footer">
+    <span id="template-footer-note" role="status">示例数据可用于试排和预览</span>
+    <button type="button" class="fl-btn" id="template-open">打开为新图版</button>
+    <button type="button" class="fl-btn primary" id="template-insert">插入当前画布</button>
+  </footer>
+</dialog>
+<script src="science.js"></script><script src="demo.js"></script><script src="engine.js"></script><script src="export-archive.js"></script><script src="dialogs.js"></script><script src="agent-plan.js"></script><script src="agent-chat.js"></script><script src="local-image.js"></script>
+<script src="templates-charts.js"></script><script src="templates-methods.js"></script><script src="templates-layouts.js"></script><script src="template-library.js"></script><script src="app.js"></script>
+</body></html>
