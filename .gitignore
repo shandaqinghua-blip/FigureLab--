@@ -1,0 +1,31 @@
+# 依赖与构建产物（本项目零依赖，保留以防误提交）
+node_modules/
+dist/
+build/
+out/
+
+# 本地配置与环境变量
+.env
+.env.*
+*.local
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+~$*
+
+# 本地草稿与导出结果
+export/
+screenshots/
+*.figurelab.json
