@@ -19,7 +19,7 @@
 
 ## 演示视频
 
-完整功能演示（2 分 14 秒，1080p）：**[docs/demo.mp4](docs/demo.mp4)**，点击后在 GitHub 页面即可直接播放。内容覆盖基础矢量绘图、50 套科研模板库、数据图表与终稿检查。
+**[查看 FigureLab 功能演示](docs/demo.mp4)**（约 4 分 23 秒，1920 × 1198）。如无法在线预览，可[下载 MP4 视频](https://github.com/shandaqinghua-blip/FigureLab--/raw/refs/heads/main/docs/demo.mp4)（约 81.8 MiB）。
 
 ## 功能说明
 
